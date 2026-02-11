@@ -1,0 +1,228 @@
+:root{
+  --bg0:#0f1115;        /* dark grey */
+  --bg1:#141824;        /* slightly navy */
+  --card:#14161b;       /* card surface */
+  --border:rgba(255,255,255,.12);
+  --text:rgba(255,255,255,.92);
+  --muted:rgba(255,255,255,.68);
+
+  --lav:#cdb7ff;        /* soft purple */
+  --navy:#0b1f3a;       /* deep navy */
+  --shadow: 0 24px 80px rgba(0,0,0,.55);
+
+  --radius: 22px;
+}
+
+*{ box-sizing:border-box; }
+
+html, body{
+  height:100%;
+}
+
+body{
+  margin:0;
+  color: var(--text);
+  /* Elegant fonts that exist on most systems */
+  font-family: ui-serif, Georgia, "Times New Roman", Times, serif;
+  background:
+    radial-gradient(900px 600px at 15% 10%, rgba(205,183,255,.12), transparent 60%),
+    radial-gradient(800px 560px at 85% 20%, rgba(11,31,58,.20), transparent 60%),
+    linear-gradient(180deg, var(--bg0), var(--bg1));
+}
+
+/* Center the whole app */
+.wrap{
+  min-height: 100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding: 20px 14px;
+}
+
+/* One main container (mobile friendly width) */
+.shell{
+  width: min(560px, 100%);
+}
+
+/* Subtle header line */
+.topline{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 0 4px;
+}
+
+.badge{
+  display:inline-flex;
+  gap: 6px;
+  align-items:center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.04);
+}
+
+.tiny{
+  font-size: 13px;
+  letter-spacing: .2px;
+}
+
+.muted{ color: var(--muted); }
+.center{ text-align:center; }
+
+/* The “textbox” card with elegant outline */
+.card{
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px 18px;
+  position: relative;
+}
+
+/* Nice outline accent */
+.card:before{
+  content:"";
+  position:absolute;
+  inset: -1px;
+  border-radius: calc(var(--radius) + 1px);
+  pointer-events:none;
+  background: linear-gradient(
+    135deg,
+    rgba(205,183,255,.35),
+    rgba(255,255,255,.06),
+    rgba(11,31,58,.22)
+  );
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  padding: 1px;
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+h1{
+  margin: 0 0 10px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  font-size: clamp(26px, 6vw, 40px);
+  text-align:center;
+}
+
+.lead{
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.4;
+  text-align:center;
+  color: var(--text);
+}
+
+hr{
+  border:0;
+  border-top:1px solid var(--border);
+  margin: 16px 0;
+}
+
+/* Buttons: big, phone-friendly */
+.actions{
+  margin-top: 18px;
+  display:flex;
+  justify-content:center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn{
+  appearance:none;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 12px 16px;
+  min-width: 140px;
+  font-weight: 800;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color: var(--text);
+  background: rgba(255,255,255,.06);
+  transition: transform .12s ease, background .12s ease, border-color .12s ease;
+}
+
+.btn:hover{
+  transform: translateY(-1px);
+  background: rgba(255,255,255,.09);
+  border-color: rgba(255,255,255,.18);
+}
+
+.btn.primary{
+  border-color: rgba(205,183,255,.35);
+  background: linear-gradient(180deg, rgba(205,183,255,.18), rgba(255,255,255,.06));
+}
+
+.btn.navy{
+  border-color: rgba(11,31,58,.35);
+  background: linear-gradient(180deg, rgba(11,31,58,.55), rgba(11,31,58,.25));
+}
+
+.footer{
+  margin-top: 12px;
+  text-align:center;
+  color: var(--muted);
+}
+
+/* Cards (gift selection) — responsive */
+.cards{
+  margin-top: 18px;
+  display:grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.gift-card{
+  text-align:left;
+  padding: 14px 14px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.05);
+  cursor:pointer;
+  transition: transform .12s ease, background .12s ease, border-color .12s ease;
+  color: var(--text);
+}
+
+.gift-card:hover{
+  transform: translateY(-1px);
+  background: rgba(255,255,255,.08);
+  border-color: rgba(255,255,255,.18);
+}
+
+.gift-card.selected{
+  border-color: rgba(205,183,255,.45);
+  background: rgba(205,183,255,.10);
+}
+
+.gift-top{
+  display:flex;
+  gap: 10px;
+  align-items:center;
+  margin-bottom: 6px;
+}
+
+.gift-emoji{ font-size: 22px; }
+.gift-title{
+  font-weight: 900;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+}
+.gift-desc{ color: var(--muted); }
+
+.confirm{
+  margin-top: 6px;
+  padding: 14px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.05);
+}
+
+.hidden{ display:none; }

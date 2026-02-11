@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ title or "Valentine Protocol" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="wrap">
+    <div class="shell">
+      <div class="topline">
+        <div class="badge">💜 💙</div>
+        <div class="tiny muted">Purple for you. Navy for me.</div>
+      </div>
+
+      <section class="card">
+        {% block content %}{% endblock %}
+      </section>
+
+      <div class="footer tiny">
+        Built with love (and a little mischief).
+      </div>
+    </div>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

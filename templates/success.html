@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% set title = "Official 💜💙" %}
+{% block content %}
+  <h1>YAY, Kat! 💜💙</h1>
+
+  <p class="lead center">
+    You’re officially my Valentine.<br>
+    I like you. A lot. Like… <span class="muted">a lot a lot</span>.
+  </p>
+
+  <p class="tiny muted center">Screenshot this for legal purposes 😌</p>
+  <p class="tiny navy center">If anyone asks: it’s fine.</p>
+
+  <div class="actions row" style="margin-top: 18px;">
+    <a class="btn navy" href="{{ url_for('landing') }}">Replay 🔁</a>
+    <button class="btn yes" type="button" onclick="redeem()">Redeem cuddles 🐾</button>
+  </div>
+
+  <div id="redeemLine" class="tiny navy center" style="margin-top: 14px;"></div>
+
+  <div class="tiny muted center" style="margin-top: 16px;">
+    — Andy
+  </div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% set title = "The Question" %}
+{% block content %}
+  <h1>Kat… would you be my Valentine?</h1>
+  <p class="tiny muted center">Choose wisely. A small gremlin named Andy coded this.</p>
+
+  <div class="actions row">
+    <a class="btn yes" href="{{ url_for('cats') }}">Yes 💕</a>
+    <button id="noBtn" class="btn no" type="button">No 🙃</button>
+  </div>
+
+  <div id="noSubtext" class="tiny muted center" style="margin-top:12px;"></div>
+
+  <div class="tiny navy center" style="margin-top:18px;">
+    Tip: try clicking “No”... if you can 😈
+  </div>
+{% endblock %}

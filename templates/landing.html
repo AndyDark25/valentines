@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% set title = "Hey Kat 💜" %}
+{% block content %}
+  <h1>Hey Kat… 💜</h1>
+  <p class="lead">
+    I built a tiny little thing for you.<br>
+    It’s cute. It’s harmless. <span class="muted">(Mostly.)</span>
+  </p>
+
+  <div class="actions">
+    <a class="btn navy" href="{{ url_for('ready') }}">Okay, now I’m curious 👀</a>
+  </div>
+
+  <div class="tiny muted center" style="margin-top:14px;">
+    — Andy
+  </div>
+{% endblock %}

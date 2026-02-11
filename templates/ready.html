@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% set title = "Quick warning" %}
+{% block content %}
+  <h1>Quick warning ⚠️</h1>
+  <p class="lead">
+    Kat, this page contains dangerously high levels of affection.<br>
+    Proceed at your own risk: you may smile.
+  </p>
+
+  <div class="actions">
+    <a class="btn navy" href="{{ url_for('question') }}">I’m ready</a>
+  </div>
+
+  <div class="tiny muted center" style="margin-top:14px;">
+    If at any point you feel overwhelmed, just say: <span class="navy">“It’s Fine…”</span>
+  </div>
+{% endblock %}

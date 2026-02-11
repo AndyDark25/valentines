@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% set title = "Cat Council" %}
+{% block content %}
+  <h1>Pick your Valentine gift (cat-approved) 🐾</h1>
+  <p class="lead center">Kat, choose one. The cats are watching.</p>
+
+  <form method="post" class="cards">
+    <input type="hidden" name="gift_choice" id="gift_choice" value="">
+
+    <button type="button" class="gift-card" onclick="selectGift('cozy')">
+      <div class="gift-top">
+        <div class="gift-emoji">🐱</div>
+        <div class="gift-title">The Cozy Cat</div>
+      </div>
+      <div class="gift-desc">🍫 Chocolate + a blanket burrito.</div>
+    </button>
+
+    <button type="button" class="gift-card" onclick="selectGift('fancy')">
+      <div class="gift-top">
+        <div class="gift-emoji">😼</div>
+        <div class="gift-title">The Fancy Cat</div>
+      </div>
+      <div class="gift-desc">🌹 Flowers + dramatic eye contact.</div>
+    </button>
+
+    <button type="button" class="gift-card" onclick="selectGift('movie')">
+      <div class="gift-top">
+        <div class="gift-emoji">😺</div>
+        <div class="gift-title">The Movie Cat</div>
+      </div>
+      <div class="gift-desc">🎬 Movie night + snacks (sharing optional).</div>
+    </button>
+
+    <div id="giftConfirm" class="confirm hidden">
+      <p class="lead center" style="margin: 0;">
+        Excellent choice 💜<br>
+        The cats approve. Andy approves too.<br>
+        <span class="muted">And yes… it’s fine. 😌</span>
+      </p>
+      <button type="submit" class="btn navy" style="margin-top:12px;">Make it official ✨</button>
+    </div>
+  </form>
+{% endblock %}
